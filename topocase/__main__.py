@@ -1,0 +1,38 @@
+"""python -m topocase preview|3mf <karte | datei.json | all>"""
+import argparse, importlib, os, sys
+from maps import APPROVED, DRAFTS
+from . import plate, preview
+
+ROOT = os.path.join(os.path.dirname(__file__), '..')
+
+def design(name):
+    if name.endswith('.json'):
+        return importlib.import_module('maps.custom').build(name), os.path.splitext(os.path.basename(name))[0]
+    return importlib.import_module(f'maps.{name}').build(), name
+
+def main():
+    ap = argparse.ArgumentParser(prog='topocase', description=__doc__)
+    ap.add_argument('command', choices=['preview', '3mf', 'list'])
+    ap.add_argument('maps', nargs='*', help="Kartenname, JSON-Datei, 'approved' oder 'all'")
+    ap.add_argument('--relief', type=float, default=2.4, help='Reliefhoehe in mm (3mf)')
+    ap.add_argument('--out', help='Zielordner')
+    a = ap.parse_args()
+    if a.command == 'list':
+        print('abgenommen:', ', '.join(APPROVED), '\nEntwuerfe: ', ', '.join(DRAFTS))
+        return
+    names = [n for m in a.maps for n in {'approved': APPROVED, 'all': APPROVED + DRAFTS}.get(m, [m])]
+    if not names:
+        sys.exit('Welche Karte? python -m topocase list')
+    out = a.out or os.path.join(ROOT, 'previews' if a.command == 'preview' else 'prints')
+    os.makedirs(out, exist_ok=True)
+    for n in names:
+        d, stem = design(n)
+        if a.command == 'preview':
+            preview.card(d).save(os.path.join(out, stem + '.png'))
+        else:
+            solids = plate.build(d, a.relief)
+            plate.write_3mf(solids, os.path.join(out, stem + '.3mf'), d.title or stem, a.relief)
+        print(stem, 'fertig', flush=True)
+
+if __name__ == '__main__':
+    main()

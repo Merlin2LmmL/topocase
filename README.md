@@ -1,0 +1,78 @@
+# topocase
+
+Austauschbare Topografie-Rückplatten in vier Farben für eine zweiteilige iPhone-14-Pro-Hülle
+(PLA-Platte + Rahmen aus schwarzem TPU). Aus einer Karte entstehen Vorschaubild und Druckdatei.
+
+| Großglockner | Zell am See / Kaprun | Grand Canyon | Everest | Silicon Valley |
+|---|---|---|---|---|
+| ![](previews/glockner.png) | ![](previews/zell_am_see.png) | ![](previews/grand_canyon.png) | ![](previews/everest.png) | ![](previews/silicon_valley.png) |
+
+Entwürfe (noch nicht abgenommen): `yosemite`, `death_valley`, `nevada`, `yellowstone`, Bilder in `previews/drafts/`.
+
+## Installation
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Benutzung
+
+```bash
+python -m topocase list
+python -m topocase preview everest            # -> previews/everest.png
+python -m topocase 3mf everest                # -> prints/everest.3mf
+python -m topocase 3mf approved               # alle abgenommenen Karten
+```
+
+Höhendaten werden beim ersten Lauf geladen und in `~/.cache/topocase` gespeichert.
+Wasser und Gletscher kommen direkt aus ESA WorldCover (braucht Netz).
+
+## Eigene Karte
+
+`examples/matterhorn.json` kopieren, anpassen, dann:
+
+```bash
+python -m topocase preview examples/matterhorn.json
+python -m topocase 3mf examples/matterhorn.json
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `lat`, `lon` | Punkt, der bei (`x_mm`, `y_mm`) liegt, Standard ist die Mitte (37.5, 75.5) |
+| `meters_per_mm` | Maßstab. Die Kartenfläche ist 75 x 151 mm |
+| `bearing` | Kompassrichtung von "oben" (0 = Norden, 90 = Osten) |
+| `color_percentiles` | Höhenperzentile für Schwarz/Grau und Grau/Weiß |
+| `water`, `glaciers` | Seen/Meer bzw. Eis weiß einfärben |
+| `markers` | `dot`, `ring`, `star`, `triangle`, `chip`, `search`, `chat`, `bolt`, `play`, `spark`, `pen`, `thermo`, `geyser`, `spring` |
+| `routes` | Liste von Linienzügen `[[lat, lon], ...]` |
+
+Die Kamera verdeckt ungefähr x < 45 mm, y < 46 mm.
+
+## Drucken (Elegoo Centauri Carbon 2, CANVAS, 0,4er Düse)
+
+1. Vor dem Öffnen vier Filamente anlegen: 1 Schwarz, 2 Grau, 3 Weiß, 4 Rot.
+2. 3MF in ElegooSlicer öffnen, bei der Kompatibilitätsmeldung "Load Whole File" wählen.
+3. Teile und Höhenbereiche bringen Filament und Schichthöhe mit (0,12 mm Grundplatte, 0,06 mm Relief).
+   Bitte im Slicer kontrollieren.
+4. Erste Schicht auf 0,2 mm setzen, Prime Tower an, PLA-Plattenseite.
+
+Der Rahmen liegt in `frame/Rahmen-TPU.3mf` (TPU 95A, 0,2 mm, 4 Wände, 20 %, externer Spulenhalter).
+`frame/Rueckplatte-Glockner-Original.3mf` ist die zuerst gedruckte Platte.
+
+Stand der Prüfung: Die erzeugten Netze haben keine offenen Kanten, aber einzelne Berührkanten, bei denen
+der Slicer "non-manifold" melden kann. Die neuen 3MF wurden noch nicht gesliced oder gedruckt.
+
+## Genauigkeit
+
+Gipfel, Firmenstandorte, Wanderwege, Highway, Brücken, Sperrgebiets- und Parkgrenzen sind von Hand
+eingetragene, ungefähre Koordinaten. Der Colorado ist aus den Höhendaten rekonstruiert. Die Symbole
+im Silicon Valley sind eigene Piktogramme, keine Firmenlogos.
+
+## Datenquellen
+
+- Höhen: SRTM über [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)
+- Landbedeckung: [ESA WorldCover 2021](https://esa-worldcover.org), CC BY 4.0
+- Gletscher 1969: Patzelt, G. (2015): The Austrian glacier inventory GI 1, 1969.
+  PANGAEA, https://doi.org/10.1594/PANGAEA.844983, CC BY 3.0 (Ausschnitt, nach WGS84 umgerechnet)
+- Straßen und Seen um den Glockner: © OpenStreetMap-Mitwirkende, ODbL

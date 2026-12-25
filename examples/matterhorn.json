@@ -1,0 +1,12 @@
+{
+  "title": "Matterhorn",
+  "caption": ["Stern: Matterhorn", "Weiß: Gletscher und Seen"],
+  "lat": 45.9764, "lon": 7.6586,
+  "y_mm": 92, "bearing": 0, "meters_per_mm": 220,
+  "glaciers": true, "water": true, "color_percentiles": [45, 82],
+  "markers": [
+    {"type": "star", "lat": 45.9764, "lon": 7.6586, "size": 2.2},
+    {"type": "triangle", "lat": 45.9369, "lon": 7.8669, "size": 1.4}
+  ],
+  "routes": []
+}

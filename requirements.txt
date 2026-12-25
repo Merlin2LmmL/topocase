@@ -1,0 +1,9 @@
+numpy
+scipy
+opencv-python-headless
+pillow
+shapely>=2.0
+scikit-image
+trimesh
+manifold3d
+rasterio
