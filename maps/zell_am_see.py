@@ -5,7 +5,7 @@ from topocase.geo import PX
 
 def build():
     k = 330.0
-    v = View(*corner(west=12.575, north=47.471, k=k), k=k)
+    v = View(*corner(west=12.575, north=47.4948, k=k), k=k)
     z = elevation(v)
     osm = load('osm_glockner.json')
     lake = clean(polygon_mm(*[np.stack(v.pt(*np.array(r).T), 1) for r in osm['water']]))

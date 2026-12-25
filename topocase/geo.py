@@ -3,7 +3,9 @@ import gzip, heapq, io, os, urllib.request
 import cv2, numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 
-W, H, PX = 75.0, 151.0, 0.15                      # Kartenflaeche und Rasterweite
+from .phone import H, W
+
+PX = 0.15                                          # Rasterweite in mm
 NX, NY = int(W / PX), int(H / PX)
 X, Y = np.meshgrid((np.arange(NX) + .5) * PX, (np.arange(NY) + .5) * PX)
 R_EARTH = 6371000.0

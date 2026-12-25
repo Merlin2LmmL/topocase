@@ -47,7 +47,27 @@ python -m topocase 3mf examples/matterhorn.json
 | `markers` | `dot`, `ring`, `star`, `triangle`, `chip`, `search`, `chat`, `bolt`, `play`, `spark`, `pen`, `thermo`, `geyser`, `spring` |
 | `routes` | Liste von Linienzügen `[[lat, lon], ...]` |
 
-Die Kamera verdeckt ungefähr x < 45 mm, y < 46 mm.
+Die Kamera samt Rand verdeckt beim iPhone 14 Pro ungefähr x < 48 mm, y < 50 mm.
+
+## Anderes Handy
+
+`phones/iphone14pro.json` kopieren, Maße eintragen und mit `--phone` übergeben:
+
+```bash
+python -m topocase preview everest --phone phones/meins.json
+python -m topocase 3mf everest --phone phones/meins.json
+```
+
+| Feld (alles in mm) | Bedeutung |
+|---|---|
+| `width`, `height` | Breite und Höhe des Handys, zugleich die Plattengröße |
+| `corner_radius` | Eckradius des Handys |
+| `camera.left`, `camera.top` | Abstand des Kamerablocks vom linken und oberen Rand, **von hinten** gesehen |
+| `camera.width`, `camera.height`, `camera.radius` | Größe und Eckradius des Blocks |
+| `camera.clearance` | Luft rundum, Standard 0,35 |
+
+Geprüft ist nur das iPhone 14 Pro. Die Kartenausschnitte sind dafür abgestimmt, bei anderen Maßen
+in der Vorschau prüfen, ob die Kamera etwas verdeckt.
 
 ## Drucken (Elegoo Centauri Carbon 2, CANVAS, 0,4er Düse)
 

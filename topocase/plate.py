@@ -7,9 +7,10 @@ from shapely.ops import unary_union
 from skimage import measure
 from .design import COLORS, FILAMENTS
 from .geo import H, NX, NY, PX, W, smooth
+from .phone import PHONE, camera_box
 
 B0, FINE, COARSE, Z_COLOR = .8, .06, .12, .44      # Grundplatte, Schichthoehen, ab hier farbig
-BX, BY = 71.45 / 2, 147.46 / 2                     # halbe Plattenmasse (passt in den Rahmen)
+BX, BY = PHONE['width'] / 2, PHONE['height'] / 2    # halbe Plattenmasse (passt in den Rahmen)
 Z0, BEVEL = .44, 1.2
 F = 3                                              # Ueberabtastung fuer die Konturen
 
@@ -17,14 +18,16 @@ def _rrect(x0, y0, x1, y1, r):
     return sg.box(x0 + r, y0 + r, x1 - r, y1 - r).buffer(r, quad_segs=24)
 
 def _shape():
-    out = _rrect(-BX, -BY, BX, BY, 12.33)
-    g = .35
-    x0, x1 = -BX + 2.19 - g, -BX + 44.12 + g
-    y1, y0 = BY - 2.19 + g, BY - 45.61 - g
-    opening = _rrect(x0, y0, x1, y1, 12.5)
-    notch = opening | sg.box(-60, y0 + 8.5, x0 + 12.5, 90) | sg.box(-60, y1 - 12.5, x1 - 8.5, 90)
-    ring = (opening.buffer(1.6, quad_segs=24) - notch) & out.buffer(-1.25, quad_segs=24)
-    ring = max(getattr(ring.buffer(0), 'geoms', [ring.buffer(0)]), key=lambda p: p.area)
+    out = _rrect(-BX, -BY, BX, BY, PHONE['corner_radius'])
+    mx0, my0, mx1, my1, r = camera_box()
+    x0, x1, y1, y0 = mx0 - W / 2, mx1 - W / 2, H / 2 - my0, H / 2 - my1
+    opening = _rrect(x0, y0, x1, y1, r)
+    notch = opening
+    cam = PHONE['camera']
+    if cam['left'] < 4 and cam['top'] < 4 and cam['width'] > 25:     # grosser Block in der Ecke:
+        notch = opening | sg.box(-200, y0 + 8.5, x0 + r, 200) | sg.box(-200, y1 - r, x1 - 8.5, 200)   # Rand uebernimmt der Rahmen
+    ring = ((opening.buffer(1.6, quad_segs=24) - notch) & out.buffer(-1.25, quad_segs=24)).buffer(0)
+    ring = max(getattr(ring, 'geoms', [ring]), key=lambda p: p.area)
     ringtop = (opening.buffer(1.4, quad_segs=24) - opening.buffer(.2, quad_segs=24)) & ring
     return out, notch, opening, ring, ringtop
 

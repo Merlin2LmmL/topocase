@@ -1,7 +1,6 @@
 """python -m topocase preview|3mf <karte | datei.json | all>"""
 import argparse, importlib, os, sys
 from maps import APPROVED, DRAFTS
-from . import plate, preview
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 
@@ -16,7 +15,11 @@ def main():
     ap.add_argument('maps', nargs='*', help="Kartenname, JSON-Datei, 'approved' oder 'all'")
     ap.add_argument('--relief', type=float, default=2.4, help='Reliefhoehe in mm (3mf)')
     ap.add_argument('--out', help='Zielordner')
+    ap.add_argument('--phone', help='JSON mit Handymassen, Standard: phones/iphone14pro.json')
     a = ap.parse_args()
+    if a.phone:
+        os.environ['TOPOCASE_PHONE'] = a.phone          # vor dem Import: die Kartengroesse haengt daran
+    from . import plate, preview
     if a.command == 'list':
         print('abgenommen:', ', '.join(APPROVED), '\nEntwuerfe: ', ', '.join(DRAFTS))
         return

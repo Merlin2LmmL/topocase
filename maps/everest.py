@@ -4,7 +4,7 @@ PEAKS = [(27.9617, 86.9330), (27.9661, 86.8897), (28.0147, 86.8281),     # Lhots
          (27.8611, 86.8614), (27.8897, 87.0883), (28.0942, 86.6608)]     # Ama Dablam, Makalu, Cho Oyu
 
 def build():
-    v = View(27.9881, 86.9250, ax=41, ay=101, bearing=-62, k=540)
+    v = View(27.9881, 86.9250, ax=41, ay=105, bearing=-62, k=540)
     z = elevation(v)
     ice = clean(landcover(v, 70) > .5, .6)
     red = star(v, 27.9881, 86.9250, 2.3)

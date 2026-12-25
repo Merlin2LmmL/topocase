@@ -3,6 +3,7 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from .design import COLORS
 from .geo import H, PX, W
+from .phone import PHONE, camera_box
 
 def _round_rect(shape, x0, y0, x1, y1, r, s):
     m = np.zeros(shape, np.uint8)
@@ -41,15 +42,16 @@ def render(d, layer=.12, s=14):
     bx, by = cv2.Sobel(big, 5, 1, 0, scale=1 / PX / 8), cv2.Sobel(big, 5, 0, 1, scale=1 / PX / 8)
     img *= ((.35 + .65 * shade) * ao * cv2.resize(np.clip(1 + (bx + by) * .55, .5, 1.4), (w, h)))[..., None]
     img = np.clip(img, 0, 255)
-    case = _round_rect((h, w), 0, 0, W - .05, H - .05, 12.5, s) / 255.
+    case = _round_rect((h, w), 0, 0, W - .05, H - .05, PHONE['corner_radius'] + .2, s) / 255.
     bump = np.zeros((h, w), np.uint8)
     for cx in (0, W):
         for cy in (0, H):
             cv2.circle(bump, (int(cx * s), int(cy * s)), int(17 * s), 255, -1)
     ring = (case > 0) & ~(_round_rect((h, w), 2.6, 2.6, W - 2.6, H - 2.6, 10, s) > 0)
     img[ring & (bump > 0)] = (34, 34, 36)
-    img[_round_rect((h, w), 3.2, 3.2, 44.2, 45.2, 11, s) > 0] = (34, 34, 36)
-    img[_round_rect((h, w), 4.6, 4.6, 42.8, 43.8, 10, s) > 0] = (214, 214, 216)
+    x0, y0, x1, y1, r = camera_box()                  # so gross wie in der Druckdatei
+    img[_round_rect((h, w), x0 - 1.6, y0 - 1.6, x1 + 1.6, y1 + 1.6, r + 1.6, s) > 0] = (34, 34, 36)
+    img[_round_rect((h, w), x0, y0, x1, y1, r, s) > 0] = (214, 214, 216)
     img = img * case[..., None] + 246 * (1 - case[..., None])
     return cv2.resize(img.astype(np.uint8), (w // 2, h // 2), interpolation=cv2.INTER_AREA)
 

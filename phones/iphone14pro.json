@@ -1,0 +1,7 @@
+{
+  "name": "iPhone 14 Pro",
+  "width": 71.45,
+  "height": 147.46,
+  "corner_radius": 12.33,
+  "camera": {"left": 2.19, "top": 2.19, "width": 41.93, "height": 43.42, "radius": 12.2, "clearance": 0.35}
+}
