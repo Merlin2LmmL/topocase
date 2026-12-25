@@ -2,7 +2,7 @@
 from dataclasses import dataclass, field
 import numpy as np
 
-# Vorschaufarbe und AMS/CANVAS-Slot je Farbname
+# Vorschaufarbe und Filament-Slot je Farbname
 COLORS = {'black': ((28, 28, 30), 1), 'dark': ((125, 128, 133), 2), 'white': ((238, 238, 235), 3), 'red': ((200, 32, 38), 4)}
 FILAMENTS = {1: 'Schwarz', 2: 'Grau', 3: 'Weiss', 4: 'Rot'}
 

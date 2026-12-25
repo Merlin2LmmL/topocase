@@ -1,6 +1,6 @@
 """python -m topocase preview|3mf <karte | datei.json | all>"""
 import argparse, importlib, os, sys
-from maps import APPROVED, DRAFTS
+from maps import MAPS
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 
@@ -12,7 +12,7 @@ def design(name):
 def main():
     ap = argparse.ArgumentParser(prog='topocase', description=__doc__)
     ap.add_argument('command', choices=['preview', '3mf', 'frame', 'list'])
-    ap.add_argument('maps', nargs='*', help="Kartenname, JSON-Datei, 'approved' oder 'all'")
+    ap.add_argument('maps', nargs='*', help="Kartenname, JSON-Datei oder 'all'")
     ap.add_argument('--relief', type=float, default=2.4, help='Reliefhoehe in mm (3mf)')
     ap.add_argument('--out', help='Zielordner')
     ap.add_argument('--case', choices=['schwarz', 'weiss'], default='schwarz', help='Gehaeusefarbe, faerbt den Kamerarand')
@@ -27,9 +27,9 @@ def main():
         print('Rahmen fertig')
         return
     if a.command == 'list':
-        print('abgenommen:', ', '.join(APPROVED), '\nEntwuerfe: ', ', '.join(DRAFTS))
+        print('Karten:', ', '.join(MAPS))
         return
-    names = [n for m in a.maps for n in {'approved': APPROVED, 'all': APPROVED + DRAFTS}.get(m, [m])]
+    names = [n for m in a.maps for n in {'all': MAPS}.get(m, [m])]
     if not names:
         sys.exit('Welche Karte? python -m topocase list')
     out = a.out or os.path.join(ROOT, 'previews' if a.command == 'preview' else 'prints')

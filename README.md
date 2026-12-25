@@ -7,7 +7,9 @@ Austauschbare Topografie-Rückplatten in vier Farben für eine zweiteilige iPhon
 |---|---|---|---|---|
 | ![](previews/glockner.png) | ![](previews/zell_am_see.png) | ![](previews/grand_canyon.png) | ![](previews/everest.png) | ![](previews/silicon_valley.png) |
 
-Entwürfe (noch nicht abgenommen): `yosemite`, `death_valley`, `nevada`, `yellowstone`, Bilder in `previews/drafts/`.
+| Yosemite | Death Valley | Nevada | Yellowstone |
+|---|---|---|---|
+| ![](previews/yosemite.png) | ![](previews/death_valley.png) | ![](previews/nevada.png) | ![](previews/yellowstone.png) |
 
 ## Installation
 
@@ -22,7 +24,7 @@ pip install -r requirements.txt
 python -m topocase list
 python -m topocase preview everest            # -> previews/everest.png
 python -m topocase 3mf everest                # -> prints/everest.3mf
-python -m topocase 3mf approved               # alle abgenommenen Karten
+python -m topocase 3mf all                    # alle Karten
 ```
 
 Höhendaten werden beim ersten Lauf geladen und in `~/.cache/topocase` gespeichert.
@@ -66,7 +68,7 @@ python -m topocase 3mf everest --phone phones/meins.json
 | `camera.width`, `camera.height`, `camera.radius` | Größe und Eckradius des Blocks |
 | `camera.clearance` | Luft rundum, Standard 0,35 |
 
-Geprüft ist nur das iPhone 14 Pro. Die Kartenausschnitte sind dafür abgestimmt, bei anderen Maßen
+Die Kartenausschnitte sind auf das iPhone 14 Pro abgestimmt, bei anderen Maßen
 in der Vorschau prüfen, ob die Kamera etwas verdeckt.
 
 ## Rahmen
@@ -77,33 +79,18 @@ python -m topocase frame --phone phones/meins.json --out frame/meins
 ```
 
 Der Rahmen besteht aus einem PLA-Ring und vier TPU-Ecken. Beide liegen in der STL schon richtig
-(Bildschirmseite unten), Stützen aus. TPU: 225 °C, maximaler Volumenstrom 2,5 mm³/s, 4 Wände, 20 % Infill.
+(Bildschirmseite unten), ohne Stützen. Ring aus PLA, Ecken aus TPU.
 
 Zusammenbau: Ecken außen auf den Ring stecken, bis beide Rippen je Ecke einrasten. Rückplatte von der
 Bildschirmseite in den Ring legen. Dann das Handy eindrücken, erst unten, dann oben.
 
 Für den Rahmen stehen in der Handy-JSON zusätzlich `thickness`, `buttons` (Seite von hinten gesehen,
 Abstand der Tastenmitte vom oberen Rand, Länge und Höhe der Öffnung) und `bottom_openings` (Mitte, Breite, Höhe).
-Die Geometrie ist rechnerisch geprüft, aber noch nicht gedruckt.
 
 ## Gehäuse schwarz oder weiß
 
-`--case weiss` druckt den Kamerarand der Rückplatte in Weiß (`<karte>-weiss.3mf`); Ring mit weißem PLA drucken,
-die Ecken bleiben schwarzes TPU. Ohne die Option ist alles schwarz.
-
-## Drucken (Elegoo Centauri Carbon 2, CANVAS, 0,4er Düse)
-
-1. Vor dem Öffnen vier Filamente anlegen: 1 Schwarz, 2 Grau, 3 Weiß, 4 Rot.
-2. 3MF in ElegooSlicer öffnen, bei der Kompatibilitätsmeldung "Load Whole File" wählen.
-3. Teile und Höhenbereiche bringen Filament und Schichthöhe mit (0,12 mm Grundplatte, 0,06 mm Relief).
-   Bitte im Slicer kontrollieren.
-4. Erste Schicht auf 0,2 mm setzen, Prime Tower an, PLA-Plattenseite.
-
-TPU-Ecken mit externem Spulenhalter drucken (nicht über CANVAS), 0,2 mm Schichten.
-`frame/Rueckplatte-Glockner-Original.3mf` ist die zuerst gedruckte Platte.
-
-Stand der Prüfung: Die erzeugten Netze haben keine offenen Kanten, aber einzelne Berührkanten, bei denen
-der Slicer "non-manifold" melden kann. Die neuen 3MF wurden noch nicht gesliced oder gedruckt.
+`--case weiss` färbt den Kamerarand der Rückplatte weiß (`<karte>-weiss.3mf`), passend zu einem weißen Ring.
+Ohne die Option ist er schwarz. Die 3MF nutzt vier Filamente: 1 Schwarz, 2 Grau, 3 Weiß, 4 Rot.
 
 ## Genauigkeit
 

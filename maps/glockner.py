@@ -1,4 +1,4 @@
-"""Grossglockner + Pasterze (1969) mit der Hochalpenstrasse, oben ist Osten. Das ist die gedruckte Platte."""
+"""Grossglockner + Pasterze (1969) mit der Hochalpenstrasse, oben ist Osten."""
 from .common import *
 
 def build():
