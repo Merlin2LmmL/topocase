@@ -3,5 +3,63 @@
   "width": 71.45,
   "height": 147.46,
   "corner_radius": 12.33,
-  "camera": {"left": 2.19, "top": 2.19, "width": 41.93, "height": 43.42, "radius": 12.2, "clearance": 0.35}
+  "camera": {
+    "left": 2.19,
+    "top": 2.19,
+    "width": 41.93,
+    "height": 43.42,
+    "radius": 12.2,
+    "clearance": 0.35
+  },
+  "thickness": 7.85,
+  "buttons": [
+    {
+      "name": "Stummschalter",
+      "side": "right",
+      "from_top": 31.15,
+      "length": 9.2,
+      "height": 6.0
+    },
+    {
+      "name": "Lauter",
+      "side": "right",
+      "from_top": 44.6,
+      "length": 11.0,
+      "height": 5.0
+    },
+    {
+      "name": "Leiser",
+      "side": "right",
+      "from_top": 58.8,
+      "length": 11.0,
+      "height": 5.0
+    },
+    {
+      "name": "Seitentaste",
+      "side": "left",
+      "from_top": 55.55,
+      "length": 18.0,
+      "height": 5.0
+    }
+  ],
+  "bottom_openings": [
+    {
+      "name": "Ladebuchse",
+      "center": 0.0,
+      "width": 13.65,
+      "height": 6.85
+    },
+    {
+      "name": "Lautsprecher rechts",
+      "center": 13.6,
+      "width": 9.0,
+      "height": 3.0
+    },
+    {
+      "name": "Lautsprecher links",
+      "center": -15.85,
+      "width": 13.5,
+      "height": 3.0
+    }
+  ]
 }

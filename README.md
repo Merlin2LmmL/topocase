@@ -1,7 +1,7 @@
 # topocase
 
 Austauschbare Topografie-Rückplatten in vier Farben für eine zweiteilige iPhone-14-Pro-Hülle
-(PLA-Platte + Rahmen aus schwarzem TPU). Aus einer Karte entstehen Vorschaubild und Druckdatei.
+(PLA-Platte, PLA-Ring und vier TPU-Ecken). Aus einer Karte entstehen Vorschaubild und Druckdatei.
 
 | Großglockner | Zell am See / Kaprun | Grand Canyon | Everest | Silicon Valley |
 |---|---|---|---|---|
@@ -69,6 +69,23 @@ python -m topocase 3mf everest --phone phones/meins.json
 Geprüft ist nur das iPhone 14 Pro. Die Kartenausschnitte sind dafür abgestimmt, bei anderen Maßen
 in der Vorschau prüfen, ob die Kamera etwas verdeckt.
 
+## Rahmen
+
+```bash
+python -m topocase frame                      # schreibt frame/Rahmen-PLA.stl und frame/Bumper-TPU.stl
+python -m topocase frame --phone phones/meins.json --out frame/meins
+```
+
+Der Rahmen besteht aus einem PLA-Ring und vier TPU-Ecken. Beide liegen in der STL schon richtig
+(Bildschirmseite unten), Stützen aus. TPU: 225 °C, maximaler Volumenstrom 2,5 mm³/s, 4 Wände, 20 % Infill.
+
+Zusammenbau: Ecken außen auf den Ring stecken, bis beide Rippen je Ecke einrasten. Rückplatte von der
+Bildschirmseite in den Ring legen. Dann das Handy eindrücken, erst unten, dann oben.
+
+Für den Rahmen stehen in der Handy-JSON zusätzlich `thickness`, `buttons` (Seite von hinten gesehen,
+Abstand der Tastenmitte vom oberen Rand, Länge und Höhe der Öffnung) und `bottom_openings` (Mitte, Breite, Höhe).
+Die Geometrie ist rechnerisch geprüft, aber noch nicht gedruckt.
+
 ## Drucken (Elegoo Centauri Carbon 2, CANVAS, 0,4er Düse)
 
 1. Vor dem Öffnen vier Filamente anlegen: 1 Schwarz, 2 Grau, 3 Weiß, 4 Rot.
@@ -77,7 +94,7 @@ in der Vorschau prüfen, ob die Kamera etwas verdeckt.
    Bitte im Slicer kontrollieren.
 4. Erste Schicht auf 0,2 mm setzen, Prime Tower an, PLA-Plattenseite.
 
-Der Rahmen liegt in `frame/Rahmen-TPU.3mf` (TPU 95A, 0,2 mm, 4 Wände, 20 %, externer Spulenhalter).
+TPU-Ecken mit externem Spulenhalter drucken (nicht über CANVAS), 0,2 mm Schichten.
 `frame/Rueckplatte-Glockner-Original.3mf` ist die zuerst gedruckte Platte.
 
 Stand der Prüfung: Die erzeugten Netze haben keine offenen Kanten, aber einzelne Berührkanten, bei denen

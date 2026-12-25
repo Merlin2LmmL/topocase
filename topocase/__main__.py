@@ -11,7 +11,7 @@ def design(name):
 
 def main():
     ap = argparse.ArgumentParser(prog='topocase', description=__doc__)
-    ap.add_argument('command', choices=['preview', '3mf', 'list'])
+    ap.add_argument('command', choices=['preview', '3mf', 'frame', 'list'])
     ap.add_argument('maps', nargs='*', help="Kartenname, JSON-Datei, 'approved' oder 'all'")
     ap.add_argument('--relief', type=float, default=2.4, help='Reliefhoehe in mm (3mf)')
     ap.add_argument('--out', help='Zielordner')
@@ -20,6 +20,11 @@ def main():
     if a.phone:
         os.environ['TOPOCASE_PHONE'] = a.phone          # vor dem Import: die Kartengroesse haengt daran
     from . import plate, preview
+    if a.command == 'frame':
+        from . import frame
+        frame.export(a.out or os.path.join(ROOT, 'frame'))
+        print('Rahmen fertig')
+        return
     if a.command == 'list':
         print('abgenommen:', ', '.join(APPROVED), '\nEntwuerfe: ', ', '.join(DRAFTS))
         return
