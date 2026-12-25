@@ -24,21 +24,21 @@
       "name": "Lauter",
       "side": "right",
       "from_top": 44.6,
-      "length": 11.0,
+      "length": 13.0,
       "height": 5.0
     },
     {
       "name": "Leiser",
       "side": "right",
       "from_top": 58.8,
-      "length": 11.0,
+      "length": 13.0,
       "height": 5.0
     },
     {
       "name": "Seitentaste",
       "side": "left",
       "from_top": 55.55,
-      "length": 18.0,
+      "length": 20.0,
       "height": 5.0
     }
   ],
