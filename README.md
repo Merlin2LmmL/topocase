@@ -72,19 +72,24 @@ in der Vorschau prüfen, ob die Kamera etwas verdeckt.
 ## Rahmen
 
 ```bash
-python -m topocase frame                      # schreibt frame/Rahmen-PLA.stl und frame/Bumper-TPU.stl
+python -m topocase frame                      # schreibt frame/Rahmen-PLA.stl und frame/Ecke-TPU.stl
 python -m topocase frame --phone phones/meins.json --out frame/meins
 ```
 
-Der Rahmen besteht aus einem PLA-Ring und vier TPU-Ecken. Beide liegen in der STL schon richtig
+Der Rahmen besteht aus einem PLA-Ring und vier gleichen TPU-Ecken (`Ecke-TPU.stl` viermal drucken). Beide liegen in der STL schon richtig
 (Bildschirmseite unten), Stützen aus. TPU: 225 °C, maximaler Volumenstrom 2,5 mm³/s, 4 Wände, 20 % Infill.
 
-Zusammenbau: Ecken außen auf den Ring stecken, bis beide Rippen je Ecke einrasten. Rückplatte von der
+Zusammenbau: Ecken außen auf den Ring stecken, bis alle drei Rippen je Ecke einrasten. Rückplatte von der
 Bildschirmseite in den Ring legen. Dann das Handy eindrücken, erst unten, dann oben.
 
 Für den Rahmen stehen in der Handy-JSON zusätzlich `thickness`, `buttons` (Seite von hinten gesehen,
 Abstand der Tastenmitte vom oberen Rand, Länge und Höhe der Öffnung) und `bottom_openings` (Mitte, Breite, Höhe).
 Die Geometrie ist rechnerisch geprüft, aber noch nicht gedruckt.
+
+## Gehäuse schwarz oder weiß
+
+`--case weiss` druckt den Kamerarand der Rückplatte in Weiß (`<karte>-weiss.3mf`); Ring mit weißem PLA drucken,
+die Ecken bleiben schwarzes TPU. Ohne die Option ist alles schwarz.
 
 ## Drucken (Elegoo Centauri Carbon 2, CANVAS, 0,4er Düse)
 

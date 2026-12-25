@@ -15,6 +15,7 @@ def main():
     ap.add_argument('maps', nargs='*', help="Kartenname, JSON-Datei, 'approved' oder 'all'")
     ap.add_argument('--relief', type=float, default=2.4, help='Reliefhoehe in mm (3mf)')
     ap.add_argument('--out', help='Zielordner')
+    ap.add_argument('--case', choices=['schwarz', 'weiss'], default='schwarz', help='Gehaeusefarbe, faerbt den Kamerarand')
     ap.add_argument('--phone', help='JSON mit Handymassen, Standard: phones/iphone14pro.json')
     a = ap.parse_args()
     if a.phone:
@@ -38,8 +39,8 @@ def main():
         if a.command == 'preview':
             preview.card(d).save(os.path.join(out, stem + '.png'))
         else:
-            solids = plate.build(d, a.relief)
-            plate.write_3mf(solids, os.path.join(out, stem + '.3mf'), d.title or stem, a.relief)
+            solids = plate.build(d, a.relief, ring_slot=3 if a.case == 'weiss' else 1)
+            plate.write_3mf(solids, os.path.join(out, stem + ('-weiss' if a.case == 'weiss' else '') + '.3mf'), d.title or stem, a.relief)
         print(stem, 'fertig', flush=True)
 
 if __name__ == '__main__':

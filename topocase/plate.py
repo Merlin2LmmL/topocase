@@ -74,8 +74,8 @@ def _extrude(layers, mask, z0):
             parts.append(m3.Manifold.extrude(c, z - z0).translate((0, 0, z0)))
     return m3.Manifold.batch_boolean(parts, m3.OpType.Add) if parts else m3.Manifold()
 
-def build(d, relief_mm=2.4):
-    """-> {slot: Manifold}."""
+def build(d, relief_mm=2.4, ring_slot=1):
+    """-> {slot: Manifold}. ring_slot: Filament des Kamerarands, 1 Schwarz (Standard) oder 3 Weiss."""
     out, notch, opening, ring, ringtop = _shape()
     inner = out.buffer(-BEVEL, quad_segs=24)
     h = smooth(np.clip(d.height * (relief_mm / float(d.height.max())), 0, relief_mm), .12)
@@ -121,7 +121,13 @@ def build(d, relief_mm=2.4):
     body = _extrude(layers, None, 0.)
     for s in solids.values():
         body = body - s
-    solids[1] = max(body.decompose(), key=lambda m: m.volume())
+    body = max(body.decompose(), key=lambda m: m.volume())
+    if ring_slot != 1:                               # Kamerarand in Gehaeusefarbe
+        c = _cross(ring)
+        band = body ^ m3.Manifold.extrude(c, 6.0).translate((0, 0, Z_COLOR))
+        body = body - band
+        solids[ring_slot] = solids.get(ring_slot, m3.Manifold()) + band
+    solids[1] = body
     return {k: v for k, v in sorted(solids.items()) if not v.is_empty()}
 
 def _mesh_xml(man):
