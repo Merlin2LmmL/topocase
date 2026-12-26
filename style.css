@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 14px system-ui, sans-serif; color: #222; background: #f4f4f4; }
+header { display: flex; gap: 12px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #ddd; }
+h1 { font-size: 16px; margin: 0 12px 0 0; }
+h2 { font-size: 12px; margin: 18px 0 6px; text-transform: uppercase; color: #666; }
+nav { margin-right: auto; display: flex; gap: 4px; }
+button, .file { font: inherit; padding: 5px 12px; background: #fff; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; }
+button.on { background: #222; border-color: #222; color: #fff; }
+button.primary { background: #1f4e79; border-color: #1f4e79; color: #fff; }
+.file input { display: none; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 260px 1fr 340px; }
+aside { overflow-y: auto; padding: 12px; background: #fff; border-right: 1px solid #ddd; }
+label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; margin: 6px 0; }
+input[type=number], select { width: 110px; font: inherit; }
+input[type=text], input[type=search], input[type=range], textarea { width: 100%; font: inherit; }
+label.check { justify-content: flex-start; }
+textarea { font: 12px ui-monospace, monospace; }
+ul { list-style: none; margin: 4px 0; padding: 0; }
+li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid #eee; }
+#hits li { cursor: pointer; }
+li button { padding: 0 6px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.seg button { padding: 4px; }
+#filaments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#filaments input { width: 100%; height: 32px; }
+#mapwrap { position: relative; min-height: 0; }
+#map { position: absolute; inset: 0; }
+#map.placing { cursor: crosshair; }
+#frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 500; }
+figure { margin: 0; padding: 12px; display: flex; flex-direction: column; align-items: center; min-height: 0; }
+#preview { max-width: 100%; max-height: calc(100% - 24px); }
+figcaption { margin-top: 8px; color: #666; }
+@media (max-width: 900px) {
+  body { height: auto; }
+  header { flex-wrap: wrap; }
+  main { display: flex; flex-direction: column; }
+  #mapwrap { height: 70vh; }
+  figure { height: 80vh; }
+}
