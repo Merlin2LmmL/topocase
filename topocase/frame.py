@@ -16,7 +16,7 @@ from shapely.geometry.polygon import orient
 
 from .phone import PHONE, H, W, camera_box
 
-AIR = 0.0                                          # Luft ums Handy, TPU darf satt anliegen
+AIR = -.15                                         # TPU etwas unter Handymass, damit es klemmt
 WALL, CORNER = 1.8, 3.4                            # Wanddicke an den Seiten und an den Ecken
 LIP, GRIP = 1.2, 1.2                               # Lippe: Hoehe ueber und Griff aufs Display
 REAR, BUMP = 2.5, 4.0                              # Hoehe hinter dem Handy: Seiten und Ecken
