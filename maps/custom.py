@@ -9,6 +9,7 @@ def build(path):
              k=c.get('meters_per_mm', 300))
     z = elevation(v)
     mid, top = bands(z, c.get('color_percentiles', [40, 75]))
+    colors = {'low': 'black', 'mid': 'dark', 'high': 'white', 'water': 'white', **c.get('colors', {})}
     water = clean(landcover(v, 80) > .45, .5) if c.get('water', True) else np.zeros((NY, NX), bool)
     ice = clean(landcover(v, 70) > .5, .6) if c.get('glaciers', False) else np.zeros((NY, NX), bool)
     red = np.zeros((NY, NX), bool)
@@ -26,8 +27,12 @@ def build(path):
             red |= icon(v, lat, lon, kind, size)
     if c.get('routes'):
         red |= lines(v, c['routes'], c.get('route_width', .6))
+    if c.get('areas'):
+        red |= polygon_mm(*[np.stack(v.pt(*np.array(a).T), 1) for a in c['areas']])
     h = relief(z, hmax=2.0, eq=.2)
     h = np.where(water, .15, h).astype(np.float32)
-    d = Design(h, [('dark', mid), ('white', top | water | ice), ('red', red)], c.get('title', ''), c.get('caption', []))
+    layers = [(colors['low'], np.ones((NY, NX), bool)), (colors['mid'], mid), (colors['high'], top),
+              (colors['water'], water | ice), ('red', red)]
+    d = Design(h, layers, c.get('title', ''), c.get('caption', []), c.get('relief_mm'))
     d.raised(red)
     return d

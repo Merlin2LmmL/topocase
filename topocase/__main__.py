@@ -1,5 +1,5 @@
 """python -m topocase preview|3mf <karte | datei.json | all>"""
-import argparse, importlib, os, sys
+import argparse, importlib, json, os, sys
 from maps import MAPS
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
@@ -13,13 +13,17 @@ def main():
     ap = argparse.ArgumentParser(prog='topocase', description=__doc__)
     ap.add_argument('command', choices=['preview', '3mf', 'frame', 'list'])
     ap.add_argument('maps', nargs='*', help="Kartenname, JSON-Datei oder 'all'")
-    ap.add_argument('--relief', type=float, default=2.4, help='Reliefhoehe in mm (3mf)')
+    ap.add_argument('--relief', type=float, help='Reliefhoehe in mm (3mf), Standard 2.4')
     ap.add_argument('--out', help='Zielordner')
     ap.add_argument('--case', choices=['schwarz', 'weiss'], default='schwarz', help='Gehaeusefarbe, faerbt den Kamerarand')
     ap.add_argument('--phone', help='JSON mit Handymassen, Standard: phones/iphone14pro.json')
     a = ap.parse_args()
     if a.phone:
         os.environ['TOPOCASE_PHONE'] = a.phone          # vor dem Import: die Kartengroesse haengt daran
+    elif a.maps and a.maps[0].endswith('.json'):
+        with open(a.maps[0], encoding='utf-8') as f:
+            if 'phone' in json.load(f):
+                os.environ['TOPOCASE_PHONE'] = a.maps[0]
     from . import plate, preview
     if a.command == 'frame':
         from . import frame
@@ -39,8 +43,9 @@ def main():
         if a.command == 'preview':
             preview.card(d).save(os.path.join(out, stem + '.png'))
         else:
-            solids = plate.build(d, a.relief, ring_slot=3 if a.case == 'weiss' else 1)
-            plate.write_3mf(solids, os.path.join(out, stem + ('-weiss' if a.case == 'weiss' else '') + '.3mf'), d.title or stem, a.relief)
+            relief = a.relief or d.relief_mm or 2.4
+            solids = plate.build(d, relief, ring_slot=3 if a.case == 'weiss' else 1)
+            plate.write_3mf(solids, os.path.join(out, stem + ('-weiss' if a.case == 'weiss' else '') + '.3mf'), d.title or stem, relief)
         print(stem, 'fertig', flush=True)
 
 if __name__ == '__main__':

@@ -11,6 +11,20 @@ Austauschbare Topografie-Rückplatten in vier Farben für eine zweiteilige iPhon
 |---|---|---|---|
 | ![](previews/yosemite.png) | ![](previews/death_valley.png) | ![](previews/nevada.png) | ![](previews/yellowstone.png) |
 
+## Web-Editor
+
+<https://merlin2lmml.github.io/topocase/>
+
+Handymaße eintragen, Ausschnitt wählen, Farben und Markierungen setzen, als JSON exportieren. Dann:
+
+```bash
+python -m topocase 3mf matterhorn.json
+python -m topocase frame --phone matterhorn.json --out frame/meins
+```
+
+Die Vorschau im Browser nimmt Wasser und Eis aus OpenStreetMap, die Druckdatei aus ESA WorldCover.
+Kleine Abweichungen sind möglich.
+
 ## Installation
 
 ```bash

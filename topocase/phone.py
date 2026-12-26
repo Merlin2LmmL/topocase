@@ -6,6 +6,7 @@ DEFAULT = os.path.join(os.path.dirname(__file__), '..', 'phones', 'iphone14pro.j
 def load():
     with open(os.environ.get('TOPOCASE_PHONE') or DEFAULT, encoding='utf-8') as f:
         p = json.load(f)
+    p = p.get('phone', p)                        # auch eine Karte aus dem Web-Editor
     c = p['camera']
     if c['left'] + c['width'] > p['width'] or c['top'] + c['height'] > p['height']:
         raise ValueError('Kameraausschnitt liegt ausserhalb des Handys')

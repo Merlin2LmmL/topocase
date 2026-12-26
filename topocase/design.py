@@ -12,6 +12,7 @@ class Design:
     layers: list                            # [(farbname, maske)], spaeter ueberdeckt frueher
     title: str = ''
     caption: list = field(default_factory=list)
+    relief_mm: float = None
 
     def labels(self):
         """Slotnummer je Rasterpunkt."""
