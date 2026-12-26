@@ -77,12 +77,19 @@ def _extrude(layers, mask, z0):
 SKIN = .36                                         # Deckschicht fuer Akzente, deckt auf Schwarz
 
 def height_split(d, h):
-    """Hoehe in mm, ab der Grau beginnt. Der Grauanteil bleibt etwa wie im Design."""
+    """(Hoehe, untere Farbe, obere Farbe) fuer Schwarz/Grau nach Druckhoehe, Anteile etwa wie im Design."""
     labels = d.labels()
+    black, grey = h[labels == 1], h[labels == 2]
+    if not len(black) or not len(grey):
+        return relief_top(h), 1 if len(black) else 2, 2 if len(black) else 1
+    lower, upper = (1, 2) if black.mean() <= grey.mean() else (2, 1)
     base = labels <= 2
-    return float(np.quantile(h[base], 1 - (labels[base] == 2).mean()))
+    return float(np.quantile(h[base], (labels[base] == lower).mean())), lower, upper
 
-def build(d, relief_mm=2.4, ring_slot=1, few_changes=False):
+def relief_top(h):
+    return float(h.max()) + 1
+
+def build(d, relief_mm=2.4, ring_slot=1, few_changes=True):
     """-> {slot: Manifold}. ring_slot: Filament des Kamerarands, 1 Schwarz (Standard) oder 3 Weiss.
     few_changes: Schwarz und Grau nach Druckhoehe statt nach Flaeche, Weiss und Rot nur als Deckschicht."""
     out, notch, opening, ring, ringtop = _shape()
@@ -130,11 +137,15 @@ def build(d, relief_mm=2.4, ring_slot=1, few_changes=False):
     if few_changes:
         skin = body - body.translate((0, 0, -SKIN))
         solids = {slot: _extrude(layers, g, Z_COLOR) ^ skin for slot, g in masks.items() if slot > 2}
-        above = m3.Manifold.cube((200, 300, 10)).translate((-100, -150, B0 + height_split(d, h)))
-        grey = body ^ above
+        split, lower, upper = height_split(d, h)
+        base = body
         for s in solids.values():
-            grey = grey - s
-        solids[2] = grey
+            base = base - s
+        base = base - m3.Manifold.extrude(_cross(ring), 6.0).translate((0, 0, Z_COLOR))     # Kamerarand bleibt schwarz
+        above = base ^ m3.Manifold.cube((200, 300, 10)).translate((-100, -150, B0 + split))
+        if lower == 2:                               # Grau unten, Schwarz oben
+            above = (base - above) ^ m3.Manifold.cube((200, 300, 10)).translate((-100, -150, Z_COLOR))
+        solids[2] = above
     else:
         solids = {slot: _extrude(layers, g, Z_COLOR) for slot, g in masks.items()}
     for s in solids.values():

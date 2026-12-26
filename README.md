@@ -39,8 +39,11 @@ python -m topocase list
 python -m topocase preview everest            # -> previews/everest.png
 python -m topocase 3mf everest                # -> prints/everest.3mf
 python -m topocase 3mf all                    # alle Karten
-python -m topocase 3mf everest --wenige-wechsel   # Schwarz/Grau je Schicht, deutlich weniger Filamentwechsel
+python -m topocase 3mf everest --flaechenfarben   # Schwarz/Grau exakt nach Gelände, deutlich mehr Filamentwechsel
 ```
+
+Schwarz und Grau wechseln je Druckschicht, Weiß und Rot liegen als dünne Deckschicht obenauf.
+Mit eigenem Handy (`--phone` oder Karte aus dem Web-Editor) schreibt `3mf` den passenden Rahmen mit.
 
 Höhendaten werden beim ersten Lauf geladen und in `~/.cache/topocase` gespeichert.
 Wasser und Gletscher kommen direkt aus ESA WorldCover (braucht Netz).

@@ -150,8 +150,8 @@ function paint() {
   if (!data) return;
   render($('preview'), {
     ...data, ...card(), phone: state.phone, relief: state.relief, percentiles: state.percentiles,
-    colors: Object.fromEntries(Object.entries(state.colors).map(([k, v]) => [k, rgb(v)])),
-    red: redMask(data.nx, data.ny), redColor: rgb('red'),
+    names: state.colors, palette: Object.fromEntries(Object.keys(NAMES).map(n => [n, rgb(n)])),
+    red: redMask(data.nx, data.ny),
   });
 }
 

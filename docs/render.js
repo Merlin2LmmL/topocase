@@ -55,6 +55,21 @@ export function render(canvas, s) {
 
   canvas.width = nx;
   canvas.height = ny;
+  const flat = smoothed.map(v => (v > t1 ? 2 : v > t0 ? 1 : 0));
+  const band = i => [s.names.low, s.names.mid, s.names.high][flat[i]];
+  const color = Array.from(flat, (_, i) => (water[i] ? s.names.water : band(i)));
+
+  // wie im Druck: Schwarz und Grau nach Hoehe getrennt
+  const at = name => height.filter((_, i) => color[i] === name);
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const black = at('black'), grey = at('dark');
+  if (black.length && grey.length) {
+    const [lower, upper] = mean(black) <= mean(grey) ? ['black', 'dark'] : ['dark', 'black'];
+    const base = height.filter((_, i) => color[i] === 'black' || color[i] === 'dark');
+    const [split] = percentiles(base, [100 * (lower === 'black' ? black : grey).length / base.length]);
+    color.forEach((c, i) => { if (c === 'black' || c === 'dark') color[i] = height[i] > split ? upper : lower; });
+  }
+
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(nx, ny);
   const L = [-.55, -.55, .63], len = Math.hypot(...L);
@@ -65,9 +80,8 @@ export function render(canvas, s) {
       const shade = clamp((-gx * L[0] - gy * L[1] + L[2]) / len / Math.hypot(gx, gy, 1) / (L[2] / len), 0, 1.2);
       const slope = (big[x < nx - 1 ? i + 1 : i] - big[x ? i - 1 : i] + big[y < ny - 1 ? i + nx : i] - big[y ? i - nx : i]) / (2 * px);
       const light = (.35 + .65 * shade) * clamp(1 + (soft[i] - around[i]) * .9, .55, 1.15) * clamp(1 + slope * .55, .5, 1.4);
-      const color = red[i] ? s.redColor : water[i] ? s.colors.water
-        : smoothed[i] > t1 ? s.colors.high : smoothed[i] > t0 ? s.colors.mid : s.colors.low;
-      for (let n = 0; n < 3; n++) img.data[4 * i + n] = color[n] * light;
+      const fill = s.palette[red[i] ? 'red' : color[i]];
+      for (let n = 0; n < 3; n++) img.data[4 * i + n] = fill[n] * light;
       img.data[4 * i + 3] = 255;
     }
   }

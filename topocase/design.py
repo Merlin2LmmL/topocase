@@ -21,6 +21,13 @@ class Design:
             out[mask] = COLORS[name][1]
         return out
 
+    def recolored(self, split, lower, upper):
+        """Schwarz und Grau nach Hoehe getrennt, Weiss und Rot bleiben."""
+        name = {1: 'black', 2: 'dark'}
+        accents = [(n, m) for n, m in self.layers if n in ('white', 'red')]
+        layers = [(name[lower], np.ones(self.height.shape, bool)), (name[upper], self.height > split)] + accents
+        return Design(self.height, layers, self.title, self.caption, self.relief_mm)
+
     def raised(self, mask, step=.3):
         """Markierungen leicht anheben, damit sie fuehlbar sind."""
         self.height = np.where(mask, self.height + step, self.height).astype(np.float32)
