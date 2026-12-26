@@ -19,6 +19,7 @@ WALL, BUMP, AIR, LIP = 2.0, 4.6, .2, 1.2          # PLA-Wand, Bumperdicke, Luft 
 CHAMF = 1.4                                        # Fase hinten aussen: der TPU-Flansch liegt darauf
 FIT = -.1                                          # TPU sitzt mit Vorspannung auf dem PLA
 GRIP = 1.3                                         # so weit greift die Lippe uebers Display
+PRESS = .25                                        # Uebermass der Pressrippen je Seite
 
 PW, PL, PT, PR = PHONE['width'], PHONE['height'], PHONE['thickness'], PHONE['corner_radius']
 CW, CL, CR = PW + 2 * AIR, PL + 2 * AIR, PR + AIR
@@ -130,8 +131,23 @@ def base():
     for sx in (-1, 1):
         for sy in (-1, 1):
             for pl in groove_places(sx, sy):
-                body -= prism(dovetail(pl, 2.1, 3.45, 1.0, out=1), ZF - 1, 1.0)
-    return body
+                body -= prism(dovetail(pl, 2.4, 4.4, 1.2, out=1), ZF - 1, 1.0)
+    return body + press_ribs()
+
+
+def press_ribs():
+    """Flache Rippen an den Laengswaenden, die das Handy klemmen, mit Einfuehrschraege zum Display."""
+    out = Manifold()
+    d = AIR + PRESS
+    for sx in (-1, 1):
+        for y in (-35, -2, 63):
+            x = CW / 2
+            for i in range(5):                          # Schraege in Stufen
+                h = d * (i + 1) / 5
+                rib = sg.Polygon([(x + .1, y - 5), (x - h, y - 4), (x - h, y + 4), (x + .1, y + 5)])
+                z0 = ZF + .2 * i
+                out += prism(scale(rib, sx, 1, origin=(0, 0)), z0, z0 + .2 if i < 4 else -1.0)
+    return out
 
 
 def _slot2d(length, height):
@@ -178,7 +194,7 @@ def bumper(sx, sy):
     cap -= prism(slab(-1.15), ZB - .01, 12)                                  # Rueckseite frei
     cap -= prism(cam(1.75), 2.3, 12)
     for pl in groove_places(sx, sy):                                         # Rippen
-        rib = prism(dovetail(pl, 2.05, 2.75, .95, out=.4), ZF + .05, .9)
+        rib = prism(dovetail(pl, 2.3, 3.2, 1.1, out=.4), ZF + .05, .9)
         cap += rib
     # Luftkammern zwischen Aussenhaut und PLA-Kanal, auf der Diagonale am dicksten
     ex, ey = ox - er, oy - er
