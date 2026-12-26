@@ -16,6 +16,7 @@ def main():
     ap.add_argument('--relief', type=float, help='Reliefhoehe in mm (3mf), Standard 2.4')
     ap.add_argument('--out', help='Zielordner')
     ap.add_argument('--case', choices=['schwarz', 'weiss'], default='schwarz', help='Gehaeusefarbe, faerbt den Kamerarand')
+    ap.add_argument('--wenige-wechsel', action='store_true', help='Schwarz und Grau je Schicht, weniger Filamentwechsel (3mf)')
     ap.add_argument('--phone', help='JSON mit Handymassen, Standard: phones/iphone14pro.json')
     a = ap.parse_args()
     if a.phone:
@@ -44,7 +45,8 @@ def main():
             preview.card(d).save(os.path.join(out, stem + '.png'))
         else:
             relief = a.relief or d.relief_mm or 2.4
-            solids = plate.build(d, relief, ring_slot=3 if a.case == 'weiss' else 1)
+            solids = plate.build(d, relief, ring_slot=3 if a.case == 'weiss' else 1,
+                                few_changes=a.wenige_wechsel)
             plate.write_3mf(solids, os.path.join(out, stem + ('-weiss' if a.case == 'weiss' else '') + '.3mf'), d.title or stem, relief)
         print(stem, 'fertig', flush=True)
 

@@ -39,6 +39,7 @@ python -m topocase list
 python -m topocase preview everest            # -> previews/everest.png
 python -m topocase 3mf everest                # -> prints/everest.3mf
 python -m topocase 3mf all                    # alle Karten
+python -m topocase 3mf everest --wenige-wechsel   # Schwarz/Grau je Schicht, deutlich weniger Filamentwechsel
 ```
 
 Höhendaten werden beim ersten Lauf geladen und in `~/.cache/topocase` gespeichert.

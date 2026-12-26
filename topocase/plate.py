@@ -74,8 +74,17 @@ def _extrude(layers, mask, z0):
             parts.append(m3.Manifold.extrude(c, z - z0).translate((0, 0, z0)))
     return m3.Manifold.batch_boolean(parts, m3.OpType.Add) if parts else m3.Manifold()
 
-def build(d, relief_mm=2.4, ring_slot=1):
-    """-> {slot: Manifold}. ring_slot: Filament des Kamerarands, 1 Schwarz (Standard) oder 3 Weiss."""
+SKIN = .36                                         # Deckschicht fuer Akzente, deckt auf Schwarz
+
+def height_split(d, h):
+    """Hoehe in mm, ab der Grau beginnt. Der Grauanteil bleibt etwa wie im Design."""
+    labels = d.labels()
+    base = labels <= 2
+    return float(np.quantile(h[base], 1 - (labels[base] == 2).mean()))
+
+def build(d, relief_mm=2.4, ring_slot=1, few_changes=False):
+    """-> {slot: Manifold}. ring_slot: Filament des Kamerarands, 1 Schwarz (Standard) oder 3 Weiss.
+    few_changes: Schwarz und Grau nach Druckhoehe statt nach Flaeche, Weiss und Rot nur als Deckschicht."""
     out, notch, opening, ring, ringtop = _shape()
     inner = out.buffer(-BEVEL, quad_segs=24)
     h = smooth(np.clip(d.height * (relief_mm / float(d.height.max())), 0, relief_mm), .12)
@@ -117,8 +126,17 @@ def build(d, relief_mm=2.4, ring_slot=1):
             g = _tidy(g - taken.buffer(.02), .16 if slot == 4 else .22, .2) & rim
             masks[slot] = g - taken
             taken = unary_union([taken, masks[slot]])
-    solids = {slot: _extrude(layers, g, Z_COLOR) for slot, g in masks.items()}
     body = _extrude(layers, None, 0.)
+    if few_changes:
+        skin = body - body.translate((0, 0, -SKIN))
+        solids = {slot: _extrude(layers, g, Z_COLOR) ^ skin for slot, g in masks.items() if slot > 2}
+        above = m3.Manifold.cube((200, 300, 10)).translate((-100, -150, B0 + height_split(d, h)))
+        grey = body ^ above
+        for s in solids.values():
+            grey = grey - s
+        solids[2] = grey
+    else:
+        solids = {slot: _extrude(layers, g, Z_COLOR) for slot, g in masks.items()}
     for s in solids.values():
         body = body - s
     body = max(body.decompose(), key=lambda m: m.volume())
