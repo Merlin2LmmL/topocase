@@ -10,7 +10,8 @@ from .geo import H, NX, NY, PX, W, smooth
 from .phone import PHONE, camera_box
 
 B0, FINE, COARSE, Z_COLOR = .8, .06, .12, .44      # Grundplatte, Schichthoehen, ab hier farbig
-BX, BY = PHONE['width'] / 2, PHONE['height'] / 2    # halbe Plattenmasse (passt in den Rahmen)
+SX, SY = .5, .8                                    # Uebermass je Seite, spannt den TPU-Rahmen
+BX, BY = PHONE['width'] / 2 + SX, PHONE['height'] / 2 + SY
 Z0, BEVEL = .44, 1.2
 F = 3                                              # Ueberabtastung fuer die Konturen
 
