@@ -16,13 +16,13 @@ from shapely.geometry.polygon import orient
 
 from .phone import PHONE, H, W, camera_box
 
-AIR = -.15                                         # TPU etwas unter Handymass, damit es klemmt
+AIR_X, AIR_Y = -.5, -.8                            # je Seite unter Handymass, TPU wird aufgespannt
 WALL, CORNER = 1.8, 3.4                            # Wanddicke an den Seiten und an den Ecken
 LIP, GRIP = 1.2, 1.2                               # Lippe: Hoehe ueber und Griff aufs Display
 REAR, BUMP = 2.5, 4.0                              # Hoehe hinter dem Handy: Seiten und Ecken
 
 PW, PL, PT, PR = PHONE['width'], PHONE['height'], PHONE['thickness'], PHONE['corner_radius']
-CW, CL, CR = PW + 2 * AIR, PL + 2 * AIR, PR + AIR
+CW, CL, CR = PW + 2 * AIR_X, PL + 2 * AIR_Y, PR + AIR_X
 ZF = -PT                                           # hier liegt das Display auf der Lippe auf
 ZM = -PT / 2
 
@@ -34,6 +34,11 @@ def rrect(w, h, r, c=(0, 0)):
 
 def slab(g=0):
     return rrect(CW + 2 * g, CL + 2 * g, CR + g)
+
+
+def screen():
+    """Displayausschnitt, bezogen aufs Handy und nicht auf den engeren Rahmen."""
+    return rrect(PW - 2 * GRIP, PL - 2 * GRIP, PR - GRIP)
 
 
 def prism(poly, z0, z1):
@@ -134,11 +139,11 @@ def frame():
         z = REAR - .2 + i * .1
         body += prism(cam(2.6 - i / 19), z - .001, z + .1)
 
-    body -= prism(slab(-GRIP - AIR), ZF - LIP - 1, ZF + .001)                  # Display
+    body -= prism(screen(), ZF - LIP - 1, ZF + .001)                  # Display
     body -= prism(slab(0), ZF, .001)                                           # Handy
-    body -= prism(slab(.2 - AIR), 0, .39)                                      # Sitz der Rueckplatte
-    body -= Manifold.batch_hull([prism(slab(.2 - AIR), .38, .39), prism(slab(-.95 - AIR), 1.53, 1.54)])
-    body -= prism((slab(-.95 - AIR).difference(beside)).union(cam(0)), 1.5, 12)
+    body -= prism(slab(.2), 0, .39)                                      # Sitz der Rueckplatte
+    body -= Manifold.batch_hull([prism(slab(.2), .38, .39), prism(slab(-.95), 1.53, 1.54)])
+    body -= prism((slab(-.95).difference(beside)).union(cam(0)), 1.5, 12)
     body -= prism(cam(0), -1, 12)
 
     for b in PHONE['buttons']:
