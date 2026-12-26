@@ -1,7 +1,7 @@
 # topocase
 
-Austauschbare Topografie-Rückplatten in vier Farben für eine zweiteilige iPhone-14-Pro-Hülle
-(PLA-Platte, PLA-Ring und vier TPU-Ecken). Aus einer Karte entstehen Vorschaubild und Druckdatei.
+Austauschbare Topografie-Rückplatten in vier Farben für eine iPhone-14-Pro-Hülle
+(PLA-Platte und TPU-Rahmen). Aus einer Karte entstehen Vorschaubild und Druckdatei.
 
 | Großglockner | Zell am See / Kaprun | Grand Canyon | Everest | Silicon Valley |
 |---|---|---|---|---|
@@ -88,22 +88,21 @@ in der Vorschau prüfen, ob die Kamera etwas verdeckt.
 ## Rahmen
 
 ```bash
-python -m topocase frame                      # schreibt frame/Rahmen-PLA.stl und frame/Bumper-TPU.stl
+python -m topocase frame                      # schreibt frame/Rahmen-TPU.stl und frame/Passprobe-TPU.stl
 python -m topocase frame --phone phones/meins.json --out frame/meins
 ```
 
-Der Rahmen besteht aus einem PLA-Ring und vier TPU-Ecken. Beide liegen in der STL schon richtig
-(Bildschirmseite unten), ohne Stützen. Ring aus PLA, Ecken aus TPU.
+Der Rahmen ist ein Teil aus TPU (95A) und liegt in der STL schon richtig (Displayseite unten), ohne Stützen.
+Zuerst die Passprobe drucken, sie ist das untere Ende des Rahmens.
 
-Zusammenbau: Ecken außen auf den Ring stecken, bis beide Rippen je Ecke einrasten. Rückplatte von der
-Bildschirmseite in den Ring legen. Dann das Handy eindrücken, erst unten, dann oben.
+Zusammenbau: Rückplatte von der Displayseite einlegen, dann das Handy eindrücken.
 
 Für den Rahmen stehen in der Handy-JSON zusätzlich `thickness`, `buttons` (Seite von hinten gesehen,
 Abstand der Tastenmitte vom oberen Rand, Länge und Höhe der Öffnung) und `bottom_openings` (Mitte, Breite, Höhe).
 
 ## Gehäuse schwarz oder weiß
 
-`--case weiss` färbt den Kamerarand der Rückplatte weiß (`<karte>-weiss.3mf`), passend zu einem weißen Ring.
+`--case weiss` färbt den Kamerarand der Rückplatte weiß (`<karte>-weiss.3mf`), passend zu einem weißen Rahmen.
 Ohne die Option ist er schwarz. Die 3MF nutzt vier Filamente: 1 Schwarz, 2 Grau, 3 Weiß, 4 Rot.
 
 ## Genauigkeit
