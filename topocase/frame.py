@@ -17,7 +17,8 @@ from .phone import PHONE, H, W, camera_box
 
 WALL, BUMP, AIR, LIP = 2.0, 4.6, .2, 1.2          # PLA-Wand, Bumperdicke, Luft ums Handy, Lippe
 CHAMF = 1.4                                        # Fase hinten aussen: der TPU-Flansch liegt darauf
-FIT = .1                                           # Spalt PLA zu TPU
+FIT = -.1                                          # TPU sitzt mit Vorspannung auf dem PLA
+GRIP = 1.3                                         # so weit greift die Lippe uebers Display
 
 PW, PL, PT, PR = PHONE['width'], PHONE['height'], PHONE['thickness'], PHONE['corner_radius']
 CW, CL, CR = PW + 2 * AIR, PL + 2 * AIR, PR + AIR
@@ -173,11 +174,11 @@ def bumper(sx, sy):
     cap = chamfered(outline, ZF - LIP, rear, bottom=.8, top=1.2)
     cap -= _envelope(FIT)
     cap -= _collar(cam, .15)
-    cap -= prism(rrect(PW - 1.9, PL - 1.9, 10), -20, ZF + .001)              # Bildschirm
+    cap -= prism(rrect(PW - 2 * GRIP, PL - 2 * GRIP, 10), -20, ZF + .001)              # Bildschirm
     cap -= prism(slab(-1.15), ZB - .01, 12)                                  # Rueckseite frei
     cap -= prism(cam(1.75), 2.3, 12)
     for pl in groove_places(sx, sy):                                         # Rippen
-        rib = prism(dovetail(pl, 1.95, 3.25, .92, out=.4), ZF + .05, .9)
+        rib = prism(dovetail(pl, 2.05, 2.75, .95, out=.4), ZF + .05, .9)
         cap += rib
     # Luftkammern zwischen Aussenhaut und PLA-Kanal, auf der Diagonale am dicksten
     ex, ey = ox - er, oy - er
